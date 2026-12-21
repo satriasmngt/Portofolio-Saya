@@ -72,7 +72,7 @@ class ProductController extends Controller
             ]);
 
             $image = $request->file('image');
-            $image->storeAs('public/products', $image->hashName());
+            $image->storeAs('products', $image->hashName(), 'public');
 
             Product::create([
                 'image' => $image->hashName(),
@@ -104,15 +104,16 @@ class ProductController extends Controller
 
             if ($request->hasFile('image')) {
                 if ($product->image) {
-                    Storage::delete('public/products/' . $product->image);
+                    Storage::disk('public')->delete('products/' . $product->image);
                 }
 
                 $image = $request->file('image');
-                $image->storeAs('public/products', $image->hashName());
+                $image->storeAs('products', $image->hashName(), 'public');
                 $product->image = $image->hashName();
             }
 
             $product->update([
+                'image' => $product->image,
                 'title' => $request->title,
                 'description' => $request->description,
                 'price' => $request->price,
@@ -132,7 +133,7 @@ class ProductController extends Controller
             $product = Product::findOrFail($id);
 
             if ($product->image) {
-                Storage::delete('public/products/' . $product->image);
+                Storage::disk('public')->delete('products/' . $product->image);
             }
 
             $product->delete();
