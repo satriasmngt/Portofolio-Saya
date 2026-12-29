@@ -297,14 +297,12 @@
         }
 
         /* ================= RESPONSIVE MOBILE & PC ================= */
-        /* Mencegah overflow horizontal pada layar kecil */
         html,
         body {
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Styling baris child DataTables Responsive di Mobile */
         table.dataTable.dtr-inline.collapsed>tbody>tr>td.dtr-control:before {
             background-color: #2563eb !important;
             border: none !important;
@@ -329,7 +327,6 @@
             border-bottom: none !important;
         }
 
-        /* Penyesuaian khusus layar Tablet & HP (< 768px) */
         @media (max-width: 767.98px) {
             main.container {
                 padding-top: 1.5rem !important;
@@ -346,13 +343,11 @@
                 padding: 0.875rem 1rem !important;
             }
 
-            /* Tombol Add Product full width di HP */
             .btn-add-mobile-full {
                 width: 100%;
                 justify-content: center;
             }
 
-            /* Modal lebih lega & mudah di-scroll di HP */
             .modal-dialog {
                 margin: 0.75rem;
             }
@@ -373,7 +368,6 @@
                 justify-content: center;
             }
 
-            /* Pagination rata tengah di HP */
             .dataTables_wrapper .dataTables_info {
                 text-align: center !important;
                 margin-bottom: 0.5rem;
@@ -386,7 +380,6 @@
             }
         }
 
-        /* Penyesuaian khusus layar HP sangat kecil (< 576px) */
         @media (max-width: 575.98px) {
             .navbar .container {
                 padding-left: 0.75rem;
@@ -466,6 +459,65 @@
             color: var(--text-primary);
         }
 
+        /* ================= TOMBOL AKSI EDIT & HAPUS (SERAGAM) ================= */
+        #products-table td:last-child,
+        table.dataTable>tbody>tr.child ul.dtr-details li:last-child span.dtr-data {
+            white-space: nowrap;
+        }
+
+        #products-table td:last-child form {
+            display: inline-block;
+            margin: 0;
+        }
+
+        /* Ukuran seragam untuk kedua tombol */
+        #products-table .btn-edit,
+        #products-table .btn-delete,
+        #products-table td:last-child form button {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 5px;
+            min-width: 82px;
+            height: 34px;
+            padding: 0 12px !important;
+            font-size: 0.8rem !important;
+            font-weight: 500 !important;
+            border-radius: 8px !important;
+            border: none !important;
+            color: #ffffff !important;
+            line-height: 1 !important;
+            vertical-align: middle !important;
+            transition: all 0.2s ease !important;
+            margin: 2px !important;
+        }
+
+        /* Warna Tombol Edit: Biru */
+        #products-table .btn-edit {
+            background-color: #2563eb !important;
+        }
+
+        #products-table .btn-edit:hover {
+            background-color: #1d4ed8 !important;
+            color: #ffffff !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+        }
+
+        /* Warna Tombol Hapus: Merah */
+        #products-table .btn-delete,
+        #products-table td:last-child form button:not(.btn-edit) {
+            background-color: #dc2626 !important;
+        }
+
+        #products-table .btn-delete:hover,
+        #products-table td:last-child form button:not(.btn-edit):hover {
+            background-color: #b91c1c !important;
+            color: #ffffff !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+        }
+
         /* ================= MODAL CREATE & EDIT (LIGHT & DARK MODE) ================= */
         .modal-content.app-surface {
             background-color: var(--surface-bg) !important;
@@ -484,7 +536,6 @@
             border-bottom: 1px solid #2e3b4e !important;
         }
 
-        /* Otomatis sesuaikan warna tombol close (X) */
         html[data-bs-theme="dark"] .modal-header-custom .btn-close {
             filter: invert(1) grayscale(100%) brightness(200%);
         }
@@ -493,7 +544,6 @@
             filter: none;
         }
 
-        /* Input file button di Light & Dark Mode */
         .app-input[type="file"]::file-selector-button {
             background-color: var(--surface-subtle);
             color: var(--text-primary);
@@ -508,7 +558,6 @@
             background-color: var(--surface-border);
         }
 
-        /* Footer modal */
         .modal-footer.app-surface-subtle {
             background-color: var(--surface-subtle) !important;
             border-top: 1px solid var(--surface-border) !important;
@@ -519,7 +568,6 @@
             border-top: 1px solid #2e3b4e !important;
         }
 
-        /* Backdrop lebih halus di dark mode */
         html[data-bs-theme="dark"] .modal-backdrop.show {
             opacity: 0.72;
         }
@@ -537,7 +585,6 @@
             opacity: 1;
         }
 
-        /* Efek blur halus pada backdrop saat modal aktif */
         .modal-backdrop.fade {
             opacity: 0;
             transition: opacity 0.25s ease, backdrop-filter 0.25s ease;
@@ -548,7 +595,6 @@
             -webkit-backdrop-filter: blur(4px);
         }
 
-        /* Animasi halus elemen di dalam body modal (stagger effect) */
         .modal.show .modal-body>* {
             animation: modalContentIn 0.3s ease forwards;
         }
@@ -979,7 +1025,23 @@
                         searchable: false,
                         responsivePriority: 3
                     }
-                ]
+                ],
+                drawCallback: function() {
+                    // Tambah icon Edit jika belum ada
+                    $('#products-table .btn-edit').each(function() {
+                        if ($(this).find('i').length === 0) {
+                            $(this).prepend('<i class="bi bi-pencil-square"></i> ');
+                        }
+                    });
+
+                    // Tambah icon Hapus jika belum ada
+                    $('#products-table .btn-delete, #products-table td:last-child form button:not(.btn-edit)')
+                        .each(function() {
+                            if ($(this).find('i').length === 0) {
+                                $(this).prepend('<i class="bi bi-trash"></i> ');
+                            }
+                        });
+                }
             });
         });
 
